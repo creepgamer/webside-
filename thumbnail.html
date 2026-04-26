@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thumbnail Design | AliXora Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0F0F14;
+            --bg-secondary: #141419;
+            --bg-card: #1A1A22;
+            --purple: #6C2BD9;
+            --purple-light: #8B4FE0;
+            --neon-blue: #00E5FF;
+            --neon-blue-dark: #00B8D4;
+            --neon-pink: #FF3366;
+            --neon-orange: #FF6B35;
+            --neon-green: #00FF88;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0B0;
+            --text-muted: #6B6B7B;
+            --gradient-purple: linear-gradient(135deg, #6C2BD9 0%, #9B4DE0 100%);
+            --gradient-blue: linear-gradient(135deg, #00E5FF 0%, #00B8D4 100%);
+            --gradient-mix: linear-gradient(135deg, #6C2BD9 0%, #00E5FF 100%);
+            --gradient-pink: linear-gradient(135deg, #FF3366 0%, #FF6B35 100%);
+            --gradient-orange: linear-gradient(135deg, #FF6B35 0%, #FF3366 100%);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glow-purple: 0 0 40px rgba(108, 43, 217, 0.4);
+            --glow-blue: 0 0 40px rgba(0, 229, 255, 0.3);
+            --glow-pink: 0 0 40px rgba(255, 51, 102, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background Effects */
+        .bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-effects::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(255, 51, 102, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255, 107, 53, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(108, 43, 217, 0.1) 0%, transparent 60%);
+            animation: bgPulse 15s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 15, 20, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--neon-blue);
+        }
+
+        .logo .x-letter {
+            color: var(--purple);
+            text-shadow: 0 0 20px rgba(108, 43, 217, 0.8);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-mix);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.5rem;
+            background: var(--gradient-purple);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-purple);
+        }
+
+        /* Mobile Menu */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--neon-pink);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient-pink);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h1 .x-highlight {
+            color: var(--neon-orange);
+            text-shadow: 0 0 60px rgba(255, 107, 53, 0.6);
+            -webkit-text-fill-color: var(--neon-orange);
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: var(--neon-pink);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            background: var(--gradient-pink);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow-pink);
+        }
+
+        .btn-secondary {
+            padding: 1rem 2.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--neon-pink);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Thumbnails */
+        .floating-thumbnails {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .float-thumb {
+            position: absolute;
+            width: 180px;
+            height: 100px;
+            background: var(--bg-card);
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            animation: floatThumb 8s ease-in-out infinite;
+        }
+
+        .float-thumb::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--purple) 0%, var(--neon-pink) 100%);
+            opacity: 0.3;
+        }
+
+        .float-thumb .thumb-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+        }
+
+        .float-thumb:nth-child(1) {
+            top: 15%;
+            left: 5%;
+            animation-delay: 0s;
+            transform: rotate(-8deg);
+        }
+
+        .float-thumb:nth-child(2) {
+            top: 25%;
+            right: 8%;
+            animation-delay: 2s;
+            transform: rotate(5deg);
+        }
+
+        .float-thumb:nth-child(3) {
+            bottom: 25%;
+            left: 8%;
+            animation-delay: 4s;
+            transform: rotate(10deg);
+        }
+
+        .float-thumb:nth-child(4) {
+            bottom: 20%;
+            right: 5%;
+            animation-delay: 3s;
+            transform: rotate(-5deg);
+        }
+
+        @keyframes floatThumb {
+            0%, 100% { transform: translateY(0px) rotate(var(--rotate, 0deg)); }
+            50% { transform: translateY(-25px) rotate(calc(var(--rotate, 0deg) + 3deg)); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 5%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 span {
+            background: var(--gradient-pink);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--bg-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-pink);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-pink);
+            box-shadow: 0 20px 40px rgba(255, 51, 102, 0.2);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--glass-bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .service-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(255, 51, 102, 0.15);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--neon-pink);
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: var(--bg-primary);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            text-align: center;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--neon-pink);
+            background: linear-gradient(180deg, rgba(255, 51, 102, 0.1) 0%, var(--bg-card) 100%);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: '🔥 Best Value';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.4rem 1.2rem;
+            background: var(--gradient-pink);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(255, 51, 102, 0.2);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.08) translateY(-10px);
+        }
+
+        .pricing-header {
+            margin-bottom: 2rem;
+        }
+
+        .pricing-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .pricing-price .currency {
+            font-size: 1.5rem;
+            vertical-align: super;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .pricing-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .pricing-card:not(.featured) .pricing-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+        }
+
+        .pricing-card:not(.featured) .pricing-btn:hover {
+            border-color: var(--neon-pink);
+            background: rgba(255, 51, 102, 0.1);
+        }
+
+        .pricing-card.featured .pricing-btn {
+            background: var(--gradient-pink);
+            color: white;
+        }
+
+        .pricing-card.featured .pricing-btn:hover {
+            box-shadow: var(--glow-pink);
+        }
+
+        /* Examples Section */
+        .examples {
+            background: var(--bg-secondary);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .example-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .example-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-orange);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .example-preview {
+            height: 160px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .example-preview.youtube {
+            background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%);
+        }
+
+        .example-preview.gaming {
+            background: linear-gradient(135deg, #00FF88 0%, #00CC6A 100%);
+        }
+
+        .example-preview.stream {
+            background: linear-gradient(135deg, #9146FF 0%, #772CE8 100%);
+        }
+
+        .example-preview.edm {
+            background: linear-gradient(135deg, #00E5FF 0%, #00B8D4 100%);
+        }
+
+        .example-preview .play-icon {
+            font-size: 3rem;
+            opacity: 0.9;
+        }
+
+        .example-info {
+            padding: 1.5rem;
+        }
+
+        .example-tag {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            background: rgba(255, 107, 53, 0.15);
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: var(--neon-orange);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .example-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .example-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--bg-primary);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta h2 span {
+            background: var(--gradient-pink);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .footer-links h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-pink);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .floating-thumbnails {
+                display: none;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="grid-pattern"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                Ali<span class="x-letter">X</span>ora <span>Studio</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#examples">Examples</a></li>
+        </ul>
+        <a href="contact.html" class="nav-cta">Contact Now</a>
+        <div class="mobile-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-thumbnails">
+            <div class="float-thumb" style="--rotate: -8deg;">
+                <div class="thumb-content">🎬</div>
+            </div>
+            <div class="float-thumb" style="--rotate: 5deg;">
+                <div class="thumb-content">🎮</div>
+            </div>
+            <div class="float-thumb" style="--rotate: 10deg;">
+                <div class="thumb-content">📺</div>
+            </div>
+            <div class="float-thumb" style="--rotate: -5deg;">
+                <div class="thumb-content">🎵</div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                High CTR Thumbnails
+            </div>
+            <h1>Eye-<span class="highlight">Catching</span> Thumbnails</h1>
+            <p class="hero-tagline">Stop the scroll. Get more clicks.</p>
+            <p class="hero-description">Professional thumbnail designs that make people stop scrolling and click. Boost your CTR with bold, colorful designs tailored for YouTube, Gaming & Streaming.</p>
+            <div class="hero-buttons">
+                <a href="contact.html" class="btn-primary">
+                    Get Demo
+                    <span>→</span>
+                </a>
+                <a href="contact.html" class="btn-secondary">Contact Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Thumbnail <span>Services</span></h2>
+            <p>Custom designs for every platform and niche</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📺</div>
+                <h3>YouTube Thumbnails</h3>
+                <p>Click-worthy thumbnails designed to maximize your click-through rate. Bold text, vibrant colors, and compelling compositions.</p>
+                <span class="service-tag">CTR Optimized</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎮</div>
+                <h3>Gaming Thumbnails</h3>
+                <p>Epic gaming thumbnails for Minecraft, Valorant, Fortnite, BGMI & more. Action-packed designs that gamers can't resist.</p>
+                <span class="service-tag">Gamer-Focused</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎬</div>
+                <h3>Shorts / Reels Thumbnails</h3>
+                <p>Vertical thumbnails optimized for YouTube Shorts, Instagram Reels & TikTok. Mobile-first designs that stand out in feeds.</p>
+                <span class="service-tag">Mobile Ready</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎥</div>
+                <h3>Stream Thumbnails</h3>
+                <p>Professional stream overlays and thumbnails for Twitch, Kick & Facebook Gaming. Build your brand with consistent visuals.</p>
+                <span class="service-tag">Stream Ready</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎵</div>
+                <h3>Music / Vlog Thumbnails</h3>
+                <p>Trendy thumbnails for music videos, vlogs and podcasts. Modern aesthetics that match your content style.</p>
+                <span class="service-tag">Trendy</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Thumbnail Pack</h3>
+                <p>Get a bundle of 10+ thumbnails for your entire channel. Consistent style,批量 discount, and quick turnaround.</p>
+                <span class="service-tag">Best Value</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="section-header">
+            <h2>Simple <span>Pricing</span></h2>
+            <p>Transparent pricing. No hidden fees.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <div class="pricing-name">Basic</div>
+                    <div class="pricing-price"><span class="currency">₹</span>99</div>
+                    <div class="pricing-desc">Single thumbnail</div>
+                </div>
+                <ul class="pricing-features">
+                    <li>1 Custom Thumbnail</li>
+                    <li>HD Quality (1280x720)</li>
+                    <li>Basic Effects</li>
+                    <li>2 Revisions</li>
+                    <li>24hr Delivery</li>
+                </ul>
+                <button class="pricing-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Order Now</button>
+            </div>
+            <div class="pricing-card featured">
+                <div class="pricing-header">
+                    <div class="pricing-name">Pro</div>
+                    <div class="pricing-price"><span class="currency">₹</span>200</div>
+                    <div class="pricing-desc">Per thumbnail</div>
+                </div>
+                <ul class="pricing-features">
+                    <li>1 Custom Thumbnail</li>
+                    <li>Full HD (1920x1080)</li>
+                    <li>Premium Effects</li>
+                    <li>3 Revisions</li>
+                    <li>12hr Delivery</li>
+                    <li>Source File Included</li>
+                </ul>
+                <button class="pricing-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Order Now</button>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <div class="pricing-name">Premium</div>
+                    <div class="pricing-price"><span class="currency">₹</span>400</div>
+                    <div class="pricing-desc">Per thumbnail</div>
+                </div>
+                <ul class="pricing-features">
+                    <li>1 Custom Thumbnail</li>
+                    <li>4K Quality (3840x2160)</li>
+                    <li>Advanced Effects</li>
+                    <li>Unlimited Revisions</li>
+                    <li>6hr Express Delivery</li>
+                    <li>Source Files + PNG</li>
+                    <li>Priority Support</li>
+                </ul>
+                <button class="pricing-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Order Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples" id="examples">
+        <div class="section-header">
+            <h2>Our <span>Work</span></h2>
+            <p>Check out some of our recent thumbnail designs</p>
+        </div>
+        <div class="examples-grid">
+            <div class="example-card">
+                <div class="example-preview youtube">
+                    <div class="play-icon">▶</div>
+                </div>
+                <div class="example-info">
+                    <span class="example-tag">YouTube</span>
+                    <h3>Gaming Video Thumbnail</h3>
+                    <p>Bold colors with character focus</p>
+                </div>
+            </div>
+            <div class="example-card">
+                <div class="example-preview gaming">
+                    <div class="play-icon">🎮</div>
+                </div>
+                <div class="example-info">
+                    <span class="example-tag">Gaming</span>
+                    <h3>Minecraft Build Tour</h3>
+                    <p>Clean showcase style thumbnail</p>
+                </div>
+            </div>
+            <div class="example-card">
+                <div class="example-preview stream">
+                    <div class="play-icon">🔴</div>
+                </div>
+                <div class="example-info">
+                    <span class="example-tag">Streaming</span>
+                    <h3>Live Stream Overlay</h3>
+                    <p>Professional stream design</p>
+                </div>
+            </div>
+            <div class="example-card">
+                <div class="example-preview edm">
+                    <div class="play-icon">🎵</div>
+                </div>
+                <div class="example-info">
+                    <span class="example-tag">Music</span>
+                    <h3>Music Video Thumbnail</h3>
+                    <p>Modern aesthetic design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <div class="cta-content">
+            <h2>Ready to <span>Boost Your CTR?</span></h2>
+            <p>Get professional thumbnails that make people click. Order now and stand out from the competition!</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/917073409392" target="_blank" class="btn-primary">
+                    Order on WhatsApp
+                    <span>→</span>
+                </a>
+                <a href="mailto:alixora.studio@gmail.com" class="btn-secondary">Email Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>AliXora Studio</h3>
+                <p>Professional creative services for your digital presence. From websites to thumbnails, we've got you covered.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="index.html">Websites</a></li>
+                    <li><a href="animation.html">Animation</a></li>
+                    <li><a href="gaming.html">Gaming</a></li>
+                    <li><a href="apps.html">Apps</a></li>
+                    <li><a href="thumbnail.html">Thumbnails</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="https://wa.me/917073409392" target="_blank">WhatsApp</a></li>
+                    <li><a href="https://youtube.com/@alixora" target="_blank">YouTube</a></li>
+                    <li><a href="mailto:alixora.studio@gmail.com">Email</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 AliXora Studio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+    </script>
+</body>
+</html>
